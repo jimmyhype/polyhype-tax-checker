@@ -3,11 +3,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { auditLocalCsv, estimateKoinlyTier, rollupFundingDualColumn } from "../src/analyzer.mjs";
 
-const HOSTED_APP_URL = "https://polyhype-ledger-dev.hype-support.workers.dev";
+const HOSTED_APP_URL = "https://polyhype-ledger.hype-support.workers.dev";
 
 function printHelp() {
   console.log(`
-PolyHype Tax Checker v0.1.0 (MIT - Hype Support)
+PolyHype Tax Checker v0.2.0 (MIT - Hype Support)
 Free local 2026 Polymarket & Hyperliquid CSV audit + Koinly tier savings calculator.
 
 Usage:

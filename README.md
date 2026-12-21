@@ -40,7 +40,7 @@ npm test
 
 Use our hosted **PolyHypeLedger** web app — **no signup, no KYC, zero server storage of your trade history**, one-time USDC unlock (Polygon / Arbitrum / Base):
 
-- **Live Preview & Calculator**: https://polyhype-ledger-dev.hype-support.workers.dev
+- **Live Preview & Calculator**: https://polyhype-ledger.hype-support.workers.dev
 - Exports ready-to-import `01_koinly_universal_2026.csv`, `02_cointracker_2026.csv`, `03_awaken_tax_2026.csv`, `04_raw_hourly_funding_audit_2026.csv`, and `README_CPA_AUDIT_NOTES.txt` (with CWE-1236 Excel formula-injection protection).
 
 ---

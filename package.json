@@ -1,6 +1,6 @@
 {
   "name": "polyhype-tax-checker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Free local 2026 Polymarket & Hyperliquid tax-readiness checker, hourly funding rollup simulator, and Koinly tier savings calculator.",
   "type": "module",
   "bin": {
