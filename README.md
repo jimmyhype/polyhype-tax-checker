@@ -1,4 +1,4 @@
-# PolyHype Tax Checker (2026 Polymarket & Hyperliquid Tax Diagnostics)
+# PolyHype Tax Checker v0.3.0 (2026 Polymarket & Hyperliquid Tax Diagnostics)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -20,17 +20,22 @@ Neither **Polymarket** nor **Hyperliquid** issues a Form 1099-DA or 1099-B, crea
 
 ## Quick Start (Zero Dependencies, Node 18+)
 
+### Run directly with `npx`
+```bash
+# 1. Audit a local Polymarket or Hyperliquid CSV offline (zero data leaves your machine)
+npx polyhype-tax-checker --file ./my-export.csv --granularity daily
+
+# 2. Check a public Hyperliquid wallet's 2026 hourly funding bloat & Koinly tier savings
+npx polyhype-tax-checker --wallet 0xYOUR_PUBLIC_ADDRESS --year 2026 --granularity monthly
+```
+
+### Or run from source
 ```bash
 git clone https://github.com/jimmyhype/polyhype-tax-checker.git
 cd polyhype-tax-checker
 
-# 1. Audit a local Polymarket or Hyperliquid CSV offline (zero data leaves your machine)
 node bin/polyhype-check.mjs --file ./my-export.csv --granularity daily
-
-# 2. Check a public Hyperliquid wallet's 2026 hourly funding bloat & Koinly tier savings
 node bin/polyhype-check.mjs --wallet 0xYOUR_PUBLIC_ADDRESS --year 2026 --granularity monthly
-
-# 3. Run built-in tests
 npm test
 ```
 
@@ -38,10 +43,10 @@ npm test
 
 ## Want the Full Multi-Format Tax ZIP (Koinly + CoinTracker + Awaken + Raw Audit CSV)?
 
-Use our hosted **PolyHypeLedger** web app — **no signup, no KYC, zero server storage of your trade history**, one-time USDC unlock (Polygon / Arbitrum / Base):
+Use our hosted **PolyHypeLedger v0.3.0** web app — **no signup, no KYC, zero server storage of your trade history**, with **1-click anti-drainer browser wallet checkout** (direct exact-amount USDC `transfer` only, zero token approval requested) and **EIP-681 mobile QR codes** on Polygon, Arbitrum, and Base:
 
-- **Live Preview & Calculator**: https://polyhype-ledger.hype-support.workers.dev
-- Exports ready-to-import `01_koinly_universal_2026.csv`, `02_cointracker_2026.csv`, `03_awaken_tax_2026.csv`, `04_raw_hourly_funding_audit_2026.csv`, and `README_CPA_AUDIT_NOTES.txt` (with CWE-1236 Excel formula-injection protection).
+- **Live Preview & Calculator (v0.3.0)**: https://polyhype-ledger.hype-support.workers.dev
+- Exports ready-to-import `01_koinly_universal_2026.csv`, `02_cointracker_2026.csv`, `03_awaken_tax_2026.csv`, `04_raw_hourly_funding_audit_2026.csv`, and `README_CPA_AUDIT_NOTES.txt` (with CWE-1236 Excel formula-injection protection and honest preview truncation detection).
 
 ---
 

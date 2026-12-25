@@ -7,12 +7,13 @@ const HOSTED_APP_URL = "https://polyhype-ledger.hype-support.workers.dev";
 
 function printHelp() {
   console.log(`
-PolyHype Tax Checker v0.2.0 (MIT - Hype Support)
+PolyHype Tax Checker v0.3.0 (MIT - Hype Support)
 Free local 2026 Polymarket & Hyperliquid CSV audit + Koinly tier savings calculator.
 
 Usage:
+  npx polyhype-tax-checker --file <export.csv> [--granularity daily|monthly]
+  npx polyhype-tax-checker --wallet <0x...> [--year 2026] [--granularity daily|monthly]
   node bin/polyhype-check.mjs --file <export.csv> [--granularity daily|monthly]
-  node bin/polyhype-check.mjs --wallet <0x...> [--year 2026] [--granularity daily|monthly]
 
 Options:
   --file <path>          Analyze a local Polymarket or Hyperliquid CSV (100% offline)
