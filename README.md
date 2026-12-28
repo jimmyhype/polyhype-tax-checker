@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Free, zero-dependency, 100% local Node.js CLI & library for **2026 crypto tax readiness** (first active reporting year for IRS Form 1099-DA, OECD CARF, and EU DAC8) on **Polymarket** and **Hyperliquid**.
+Free, zero-dependency Node.js CLI & library for **2026 crypto tax readiness** (first active reporting year for IRS Form 1099-DA, OECD CARF, and EU DAC8) on **Polymarket** and **Hyperliquid**. Runs 100% offline for local `--file` CSV audits (zero data leaves your machine); optional read-only `--wallet` mode queries Hyperliquid's public `info` API.
 
 Built by **Hype Support** (`jimmywosupport@proton.me`).
 
@@ -25,7 +25,7 @@ Neither **Polymarket** nor **Hyperliquid** issues a Form 1099-DA or 1099-B, crea
 # 1. Audit a local Polymarket or Hyperliquid CSV offline (zero data leaves your machine)
 npx polyhype-tax-checker --file ./my-export.csv --granularity daily
 
-# 2. Check a public Hyperliquid wallet's 2026 hourly funding bloat & Koinly tier savings
+# 2. Check a public Hyperliquid wallet's 2026 hourly funding bloat (read-only public Hyperliquid API call)
 npx polyhype-tax-checker --wallet 0xYOUR_PUBLIC_ADDRESS --year 2026 --granularity monthly
 ```
 
@@ -51,9 +51,9 @@ npm test
 
 ## Want the Full Multi-Format Tax ZIP (Koinly + CoinTracker + Awaken + Raw Audit CSV)?
 
-Use our hosted **PolyHypeLedger v0.8.0** web app — **no signup, zero server storage of your trade history**, with **interactive Daily vs Monthly rollup comparison**, a **4-tab live CSV header preview** (Standard Overview, Koinly Universal, CoinTracker, Awaken Tax), and **Dual-Rail Checkout**: **Card / Apple Pay** (via Creem) or **1-click zero-approval USDC** (`transfer` only, anti-drainer safe) + **EIP-681 QR codes** on Polygon (~$0.01–$0.05 POL), Arbitrum (~$0.01–$0.05 ETH), and Base (<$0.02 ETH):
+Use our hosted **PolyHypeLedger v0.8.1** web app — **no signup, zero server storage of your trade history**, with **interactive Daily vs Monthly rollup comparison**, a **4-tab live CSV header preview** (Standard Overview, Koinly Universal, CoinTracker, Awaken Tax), and **Dual-Rail Checkout**: **Card / Apple Pay** (via Creem) or **1-click zero-approval USDC** (`transfer` only, anti-drainer safe) + **EIP-681 QR codes** on Polygon (~$0.01–$0.05 POL), Arbitrum (~$0.01–$0.05 ETH), and Base (<$0.02 ETH):
 
-- **Live Preview & Calculator (v0.8.0)**: https://polyhype-ledger.hype-support.workers.dev/
+- **Live Preview & Calculator (v0.8.1)**: https://polyhype-ledger.hype-support.workers.dev/
 - Exports ready-to-import `01_koinly_universal_2026.csv`, `02_cointracker_2026.csv`, `03_awaken_tax_2026.csv`, `04_raw_hourly_funding_audit_2026.csv`, and `README_CPA_AUDIT_NOTES.txt` (with CWE-1236 Excel formula-injection protection, non-USD CAD/EUR/GBP FX import caution, and honest preview truncation detection).
 - One-time unlocks (no subscription): `$9` Starter (up to 1,000 rows), `$15` Pro Unlimited (1 wallet), `$29` 5-Wallet Bundle.
 
