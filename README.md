@@ -51,9 +51,9 @@ npm test
 
 ## Want the Full Multi-Format Tax ZIP (Koinly + CoinTracker + Awaken + Raw Audit CSV)?
 
-Use our hosted **PolyHypeLedger v0.8.1** web app — **no signup, zero server storage of your trade history**, with **interactive Daily vs Monthly rollup comparison**, a **4-tab live CSV header preview** (Standard Overview, Koinly Universal, CoinTracker, Awaken Tax), and **Dual-Rail Checkout**: **Card / Apple Pay** (via Creem) or **1-click zero-approval USDC** (`transfer` only, anti-drainer safe) + **EIP-681 QR codes** on Polygon (~$0.01–$0.05 POL), Arbitrum (~$0.01–$0.05 ETH), and Base (<$0.02 ETH):
+Use our hosted **PolyHypeLedger v0.10.0** web app — **no signup, zero server storage of your trade history**, with **interactive Daily vs Monthly rollup comparison**, a **4-tab live CSV header preview** (Standard Overview, Koinly Universal, CoinTracker, Awaken Tax), and **Dual-Rail Checkout**: **Card / Apple Pay** (via Creem) or **1-click zero-approval USDC** (`transfer` only, anti-drainer safe) + **EIP-681 QR codes** on Polygon (~$0.01–$0.05 POL), Arbitrum (~$0.01–$0.05 ETH), and Base (<$0.02 ETH):
 
-- **Live Preview & Calculator (v0.8.1)**: https://polyhype-ledger.hype-support.workers.dev/
+- **Live Preview & Calculator (v0.10.0)**: https://polyhype-ledger.hype-support.workers.dev/
 - Exports ready-to-import `01_koinly_universal_2026.csv`, `02_cointracker_2026.csv`, `03_awaken_tax_2026.csv`, `04_raw_hourly_funding_audit_2026.csv`, and `README_CPA_AUDIT_NOTES.txt` (with CWE-1236 Excel formula-injection protection, non-USD CAD/EUR/GBP FX import caution, and honest preview truncation detection).
 - One-time unlocks (no subscription): `$9` Starter (up to 1,000 rows), `$15` Pro Unlimited (1 wallet), `$29` 5-Wallet Bundle.
 
