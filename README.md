@@ -1,4 +1,4 @@
-# PolyHype Tax Checker v0.5.0 (2026 Polymarket & Hyperliquid Tax Diagnostics)
+# PolyHype Tax Checker v0.5.1 (2026 Polymarket & Hyperliquid Tax Diagnostics)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Listed in Awesome Hyperliquid](https://awesome.re/mentioned-badge.svg)](https://github.com/Celebit-Labs/awesome-hyperliquid)

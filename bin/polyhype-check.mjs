@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { auditLocalCsv, estimateKoinlyTier, rollupFundingDualColumn } from "../src/analyzer.mjs";
 
-const CLI_VERSION = "0.5.0";
+const CLI_VERSION = "0.5.1";
 const HOSTED_APP_URL = "https://polyhype-ledger.hype-support.workers.dev";
 const CALCULATOR_URL = `${HOSTED_APP_URL}/koinly-tier-calculator/`;
 const IMPORT_GUIDE_URL = `${HOSTED_APP_URL}/import-to-koinly-coinledger-awaken/`;

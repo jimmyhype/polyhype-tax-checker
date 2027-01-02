@@ -69,7 +69,7 @@ test("Polymarket >=1000-row warning omits stale ConditionalTokens RPC wording", 
 test("CLI --version and --json emit clean machine-readable output", () => {
   const binPath = path.resolve("bin/polyhype-check.mjs");
   const ver = execFileSync(process.execPath, [binPath, "--version"], { encoding: "utf8" }).trim();
-  assert.equal(ver, "0.5.0");
+  assert.equal(ver, "0.5.1");
 
   const tmpFile = path.join(os.tmpdir(), `polyhype-cli-test-${Date.now()}.csv`);
   fs.writeFileSync(tmpFile, "date,market,action,usdc_size\n2026-05-01,Test Market,REDEEM,0\n", "utf8");
