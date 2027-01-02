@@ -3,22 +3,28 @@ import fs from "node:fs";
 import path from "node:path";
 import { auditLocalCsv, estimateKoinlyTier, rollupFundingDualColumn } from "../src/analyzer.mjs";
 
+const CLI_VERSION = "0.5.0";
 const HOSTED_APP_URL = "https://polyhype-ledger.hype-support.workers.dev";
+const CALCULATOR_URL = `${HOSTED_APP_URL}/koinly-tier-calculator/`;
+const IMPORT_GUIDE_URL = `${HOSTED_APP_URL}/import-to-koinly-coinledger-awaken/`;
 
 function printHelp() {
   console.log(`
-PolyHype Tax Checker v0.3.0 (MIT - Hype Support)
+PolyHype Tax Checker v${CLI_VERSION} (MIT - Hype Support)
 Free local 2026 Polymarket & Hyperliquid CSV audit + Koinly tier savings calculator.
 
 Usage:
-  npx polyhype-tax-checker --file <export.csv> [--granularity daily|monthly]
-  npx polyhype-tax-checker --wallet <0x...> [--year 2026] [--granularity daily|monthly]
-  node bin/polyhype-check.mjs --file <export.csv> [--granularity daily|monthly]
+  npx polyhype-tax-checker --file <export.csv> [--granularity daily|monthly] [--json]
+  npx polyhype-tax-checker --wallet <0x...> [--year 2026] [--granularity daily|monthly] [--json]
+  node bin/polyhype-check.mjs --file <export.csv> [--granularity daily|monthly] [--json]
 
 Options:
   --file <path>          Analyze a local Polymarket or Hyperliquid CSV (100% offline)
-  --wallet <0x...>       Query public Hyperliquid 2026 hourly funding count (read-only)
+  --wallet <0x...>       Query public Hyperliquid hourly funding count (read-only API)
+  --year <YYYY>          Tax year for --wallet mode (default: 2026)
   --granularity <mode>   daily (default) or monthly dual-column rollup
+  --json                 Emit strict JSON only to stdout (agent/CI/jq friendly)
+  --version              Print CLI version
   --help                 Show this help message
 `);
 }
@@ -60,15 +66,21 @@ async function fetchHyperliquidFunding(wallet, year) {
 }
 
 async function main() {
+  if (process.argv.includes("--version")) {
+    console.log(CLI_VERSION);
+    process.exit(0);
+  }
   if (process.argv.includes("--help") || process.argv.length <= 2) {
     printHelp();
     process.exit(0);
   }
 
+  const jsonOnly = process.argv.includes("--json");
   const granularity = getArg("--granularity", "daily") === "monthly" ? "monthly" : "daily";
   const filePath = getArg("--file");
   const wallet = getArg("--wallet");
-  const year = Number(getArg("--year", "2026")) || 2026;
+  const parsedYear = Number(getArg("--year", "2026"));
+  const year = Number.isInteger(parsedYear) && parsedYear >= 2024 && parsedYear <= 2027 ? parsedYear : 2026;
 
   if (filePath) {
     const resolved = path.resolve(filePath);
@@ -101,9 +113,13 @@ async function main() {
     process.exit(1);
   }
 
-  console.log(`\nNeed the full Koinly + CoinTracker + Awaken Tax + Raw Hourly Audit ZIP bundle?`);
-  console.log(`-> Hosted zero-KYC USDC normalizer (no signup, no trade storage): ${HOSTED_APP_URL}`);
-  console.log(`Notice: Objective format diagnostics only — not licensed tax or legal advice.`);
+  if (!jsonOnly) {
+    console.log(`\nNeed the full Koinly + CoinTracker + Awaken Tax + Raw Hourly Audit ZIP bundle?`);
+    console.log(`-> Hosted preview (no signup, Card/Apple Pay or zero-approval USDC): ${HOSTED_APP_URL}`);
+    console.log(`-> Zero-wallet Koinly tier calculator: ${CALCULATOR_URL}`);
+    console.log(`-> 2026 CSV import checklist: ${IMPORT_GUIDE_URL}`);
+    console.log(`Notice: Objective format diagnostics only — not licensed tax or legal advice.`);
+  }
 }
 
 main().catch((err) => {

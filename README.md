@@ -1,8 +1,10 @@
-# PolyHype Tax Checker v0.3.0 (2026 Polymarket & Hyperliquid Tax Diagnostics)
+# PolyHype Tax Checker v0.5.0 (2026 Polymarket & Hyperliquid Tax Diagnostics)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Listed in Awesome Hyperliquid](https://awesome.re/mentioned-badge.svg)](https://github.com/Celebit-Labs/awesome-hyperliquid)
+[![npm version](https://img.shields.io/npm/v/polyhype-tax-checker.svg)](https://www.npmjs.com/package/polyhype-tax-checker)
 
-Free, zero-dependency Node.js CLI & library for **2026 crypto tax readiness** (first active reporting year for IRS Form 1099-DA, OECD CARF, and EU DAC8) on **Polymarket** and **Hyperliquid**. Runs 100% offline for local `--file` CSV audits (zero data leaves your machine); optional read-only `--wallet` mode queries Hyperliquid's public `info` API.
+Free, zero-dependency Node.js CLI & library for **2026 crypto tax readiness** (first active reporting year for IRS Form 1099-DA, OECD CARF, and EU DAC8) on **Polymarket** and **Hyperliquid**. Runs 100% offline for local `--file` CSV audits (zero data leaves your machine); optional read-only `--wallet` mode queries Hyperliquid's public `info` API. Listed in [Awesome Hyperliquid](https://github.com/Celebit-Labs/awesome-hyperliquid) and companion web app listed in [Awesome Polymarket](https://github.com/arnaudknobloch/awesome-polymarket).
 
 Built by **Hype Support** (`jimmywosupport@proton.me`).
 
@@ -27,6 +29,9 @@ npx polyhype-tax-checker --file ./my-export.csv --granularity daily
 
 # 2. Check a public Hyperliquid wallet's 2026 hourly funding bloat (read-only public Hyperliquid API call)
 npx polyhype-tax-checker --wallet 0xYOUR_PUBLIC_ADDRESS --year 2026 --granularity monthly
+
+# 3. Strict JSON-only output for agents, jq, and CI scripts
+npx polyhype-tax-checker --file ./my-export.csv --json | jq '.issues'
 ```
 
 ### Or run from source
@@ -46,6 +51,7 @@ npm test
 - **[2026 Koinly Tier Savings Calculator (Zero-Fetch, No Wallet)](https://polyhype-ledger.hype-support.workers.dev/koinly-tier-calculator/)** — Slide open Hyperliquid perp positions, active months & trade counts to compare Raw Hourly API vs un-netted UTC Daily (≤730/yr) and Monthly (≤24/yr) tiers locally.
 - **[Hyperliquid Hourly Funding Koinly CSV Guide (2026)](https://polyhype-ledger.hype-support.workers.dev/hyperliquid-funding-koinly-csv/)** — Cut Koinly/CoinTracker tiers by `$150–$300/yr` with un-netted dual-column daily or monthly rollups plus the raw hourly CPA audit CSV.
 - **[Polymarket `$0` Expired Losing Shares & SPLIT/MERGE CSV Guide (2026)](https://polyhype-ledger.hype-support.workers.dev/polymarket-expired-shares-tax-loss/)** — Capture unredeemed `REDEEMABLE_LOST` tax losses and prevent 1,000-row UI truncation.
+- **[2026 CSV Import Checklist — Koinly, CoinLedger, CoinTracker & Awaken Tax](https://polyhype-ledger.hype-support.workers.dev/import-to-koinly-coinledger-awaken/)** — Exact ZIP filename mapping, pause raw hourly API sync to prevent double-counting, CAD/EUR/GBP FX checks, and offline raw hourly CPA archive.
 - **[2026 IRS Form 1099-DA, OECD CARF & EU DAC8 Guide](https://polyhype-ledger.hype-support.workers.dev/2026-irs-1099-da-hyperliquid-polymarket/)** — Self-reconcile wallet-by-wallet cost basis, gross funding, and prediction-market dispositions when no broker issues Form 1099-DA.
 
 ---

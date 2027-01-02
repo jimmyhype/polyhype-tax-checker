@@ -1,5 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { auditLocalCsv, estimateKoinlyTier, rollupFundingDualColumn } from "../src/analyzer.mjs";
 
 test("rollupFundingDualColumn never nets received vs paid funding", () => {
@@ -49,4 +53,32 @@ test("estimateKoinlyTier maps thresholds cleanly", () => {
   assert.equal(estimateKoinlyTier(950).priceUsd, 99);
   assert.equal(estimateKoinlyTier(2500).priceUsd, 199);
   assert.equal(estimateKoinlyTier(8760).priceUsd, 279);
+});
+
+test("Polymarket >=1000-row warning omits stale ConditionalTokens RPC wording", () => {
+  const rows = ["date,market,action,usdc_size"];
+  for (let i = 0; i < 1001; i++) {
+    rows.push(`2026-04-01,Market ${i},BUY,5`);
+  }
+  const report = auditLocalCsv(rows.join("\n"));
+  const joined = report.issues.join(" ");
+  assert.match(joined, /Polymarket Data API v2/);
+  assert.doesNotMatch(joined, /ConditionalTokens/);
+});
+
+test("CLI --version and --json emit clean machine-readable output", () => {
+  const binPath = path.resolve("bin/polyhype-check.mjs");
+  const ver = execFileSync(process.execPath, [binPath, "--version"], { encoding: "utf8" }).trim();
+  assert.equal(ver, "0.5.0");
+
+  const tmpFile = path.join(os.tmpdir(), `polyhype-cli-test-${Date.now()}.csv`);
+  fs.writeFileSync(tmpFile, "date,market,action,usdc_size\n2026-05-01,Test Market,REDEEM,0\n", "utf8");
+  try {
+    const out = execFileSync(process.execPath, [binPath, "--file", tmpFile, "--json"], { encoding: "utf8" });
+    const parsed = JSON.parse(out);
+    assert.equal(parsed.detectedFormat, "polymarket");
+    assert.equal(parsed.zeroExpirations, 1);
+  } finally {
+    fs.unlinkSync(tmpFile);
+  }
 });

@@ -175,7 +175,7 @@ export function auditLocalCsv(csvText, granularity = "daily") {
     }
 
     if (records.length >= 1000) {
-      issues.push("Row count is >= 1,000: Polymarket UI exports often truncate at 1,000 rows. Verify via Data API v2 or on-chain ConditionalTokens logs.");
+      issues.push("Row count is >= 1,000: Polymarket UI exports often truncate at 1,000 rows. Verify via Polymarket Data API v2 or local full-history CSV exports.");
     }
     if (splits > 0 || merges > 0) {
       issues.push(`Found ${splits} SPLIT and ${merges} MERGE events: generic crypto tax tools often misclassify these as taxable disposals instead of collateral splits/merges.`);
